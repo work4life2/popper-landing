@@ -301,6 +301,9 @@ a {
 main {
   position: relative;
   z-index: 2;
+  /* The copy vignettes (::before, inset -28%) bleed past the edges; clip them so
+     mobile browsers don't widen the layout viewport to fit them. */
+  overflow-x: clip;
 }
 .stage {
   position: relative;
@@ -798,6 +801,10 @@ h3 {
   }
   .hud-readout div:nth-child(2) {
     display: none;
+  }
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
   }
   .stage {
     min-height: 120svh;
