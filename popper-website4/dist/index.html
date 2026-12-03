@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popper — See what people are buying in crypto, and why</title>
+    <meta name="description" content="Popper is a crypto wallet with a feed of real trades. See who bought, learn why, and buy the same token without leaving the app." />
+    <meta name="theme-color" content="#07070b" />
+    <link rel="icon" type="image/png" href="./popper-icon.png" />
+    <meta property="og:title" content="Popper — See what people are buying in crypto, and why" />
+    <meta property="og:image" content="./popper-icon.png" />
+    <script type="module" crossorigin src="./assets/index-B42i9hz7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-pKCYk2Af.css">
+  </head>
+  <body>
+    <!-- Reusable brand mark -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <mask id="p-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+          <rect width="1024" height="1024" fill="#000" />
+          <circle cx="500" cy="497" r="268" fill="#fff" />
+          <path d="M232 497V789a73 73 0 0 0 146 0V497Z" fill="#fff" />
+          <circle cx="500" cy="497" r="123" fill="#000" />
+          <circle cx="702" cy="252" r="123" fill="#000" />
+        </mask>
+        <symbol id="popper-mark" viewBox="150 130 724 764">
+          <rect width="1024" height="1024" fill="currentColor" mask="url(#p-cut)" />
+          <circle class="mark-dot" cx="702" cy="252" r="90" fill="#852dfd" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <canvas id="space" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="loader" id="loader" aria-hidden="true">
+      <svg class="loader-mark"><use href="#popper-mark" /></svg>
+      <span class="loader-text">Fuelling</span>
+    </div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="Popper home">
+        <svg class="brand-mark"><use href="#popper-mark" /></svg>
+        <span class="brand-word">popper</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="btn btn-small" data-link="web" href="https://web.popper.trade" target="_blank" rel="noopener">Open web app</a>
+    </header>
+
+    <!-- Flight telemetry -->
+    <aside class="hud" aria-hidden="true">
+      <div class="hud-rail">
+        <div class="hud-rail-track"><i id="rail-fill"></i><b id="rail-ship"></b></div>
+        <ol class="hud-stops">
+          <li data-stop="0">Pad</li>
+          <li data-stop="1">Ascent</li>
+          <li data-stop="2">Orbit</li>
+          <li data-stop="3">Coast</li>
+          <li data-stop="4">Moon</li>
+        </ol>
+      </div>
+      <dl class="hud-readout">
+        <div>
+          <dt>Altitude</dt>
+          <dd><span id="hud-alt">000,000</span> km</dd>
+        </div>
+        <div>
+          <dt>Mission clock</dt>
+          <dd id="hud-clock">T+00:00:00</dd>
+        </div>
+        <div>
+          <dt>Phase</dt>
+          <dd id="hud-phase">On the pad</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <main id="top">
+      <section class="stage hero" data-stage="0">
+        <div class="hero-copy">
+          <p class="eyebrow" data-scramble>Crypto wallet / Social trading feed</p>
+          <h1 class="hero-title">
+            <span class="line"><span>Next stop:</span></span>
+            <span class="line"><span>the Moon.</span></span>
+          </h1>
+          <p class="hero-sub">
+            Popper is a crypto wallet with a feed of real trades. See who bought, learn why, and buy the same
+            token without leaving the app.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" data-link="web" href="https://web.popper.trade" target="_blank" rel="noopener">Open web app <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#download">Get the app</a>
+          </div>
+        </div>
+        <p class="scroll-cue"><i></i>Scroll to ignite</p>
+      </section>
+
+      <section class="stage mission" id="mission" data-stage="1">
+        <div class="mission-copy">
+          <p class="eyebrow" data-scramble>01 / Why Popper</p>
+          <p class="manifesto" id="manifesto">
+            Popper is a wallet and a social network in one. Friends, traders, groups and live sessions are how
+            you discover assets. The chart, the order and your balance are one tap away.
+          </p>
+        </div>
+      </section>
+
+      <section class="stage vehicle" id="features" data-stage="2">
+        <div class="vehicle-head">
+          <p class="eyebrow" data-scramble>02 / Features</p>
+          <h2>Find it through people.<br />Trade it in the same place.</h2>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <svg class="glyph" viewBox="0 0 64 64" fill="none">
+              <path d="M14 46 32 15l18 31Z" stroke="currentColor" stroke-width="1.5" opacity=".45" />
+              <circle cx="14" cy="46" r="4" fill="currentColor" />
+              <circle cx="50" cy="46" r="4" fill="currentColor" />
+              <circle cx="32" cy="15" r="4.5" fill="#852dfd" />
+            </svg>
+            <span class="card-index">Feed</span>
+            <h3>A feed made of real trades</h3>
+            <p>Every buy, sell, open and close from the people you follow. Watch everyone, or just your friends.</p>
+          </article>
+          <article class="card reveal">
+            <svg class="glyph" viewBox="0 0 64 64" fill="none">
+              <path d="M8 50h48" stroke="currentColor" stroke-width="1.5" opacity=".45" />
+              <path d="M8 42l12-9 9 6 12-17 15 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <circle cx="41" cy="22" r="4.5" fill="#852dfd" />
+            </svg>
+            <span class="card-index">Chart</span>
+            <h3>See who bought, right on the chart</h3>
+            <p>Trader avatars mark where people on Popper bought and sold.</p>
+          </article>
+          <article class="card reveal">
+            <svg class="glyph" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="11" stroke="currentColor" stroke-width="1.5" />
+              <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(-28 32 32)" stroke="currentColor" stroke-width="1.5" opacity=".45" />
+              <circle cx="55" cy="19" r="4" fill="#852dfd" />
+            </svg>
+            <span class="card-index">Groups &amp; live</span>
+            <h3>Talk it through. Or go live.</h3>
+            <p>Groups, chats and live sessions sit right next to the trades they're about.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="stage trajectory" id="how" data-stage="3">
+        <div class="trajectory-copy">
+          <p class="eyebrow" data-scramble>03 / How it works</p>
+          <h2>How Popper works</h2>
+          <ol class="legs">
+            <li class="reveal">
+              <span class="leg-km">0 km</span>
+              <div>
+                <h3>Sign in</h3>
+                <p>Use email or Google. Popper sets up your wallet for you.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="leg-km">400 km</span>
+              <div>
+                <h3>Deposit</h3>
+                <p>Fund your own address. Every deposit and trade shows its network and fees before you confirm.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="leg-km">346,000 km</span>
+              <div>
+                <h3>Follow</h3>
+                <p>Search tokens, traders and groups at once, and find the people worth following.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="leg-km">384,400 km</span>
+              <div>
+                <h3>Trade</h3>
+                <p>Spot tokens on BSC, Ethereum, Robinhood and Solana, plus perpetual futures to go long or short.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="stage touchdown" id="download" data-stage="4">
+        <div class="touchdown-copy">
+          <p class="eyebrow" data-scramble>384,400 km / Download</p>
+          <h2 class="touchdown-title">Don’t trade alone.</h2>
+          <p class="touchdown-sub">
+            Every trade on Popper is a post you can follow, learn from and act on. Pick your way in.
+          </p>
+          <div class="downloads">
+            <a class="dl dl-primary" data-link="web" href="https://web.popper.trade" target="_blank" rel="noopener">
+              <span class="dl-top">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.25" />
+                  <path d="M2.75 12h18.5M12 2.75c2.6 2.5 3.9 5.6 3.9 9.25s-1.3 6.750-3.900 9.250c-2.6-2.5-3.9-5.6-3.9-9.25S9.400 5.250 12 2.750Z" />
+                </svg>
+                <em class="dl-tag">Live</em>
+              </span>
+              <span class="dl-name"><small>Open in your browser</small><b>Web app</b></span>
+            </a>
+            <a class="dl" data-link="ios" data-live="Download" target="_blank" rel="noopener">
+              <span class="dl-top">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.37 12.62c-.02-2.27 1.86-3.360 1.940-3.410-1.060-1.550-2.700-1.760-3.290-1.780-1.400-.14-2.730.82-3.440.82-.71 0-1.800-.8-2.960-.78-1.520.02-2.930.89-3.710 2.250-1.580 2.740-.4 6.800 1.140 9.020.75 1.090 1.650 2.310 2.830 2.270 1.140-.05 1.570-.74 2.940-.74 1.370 0 1.760.74 2.960.71 1.220-.02 2-1.110 2.740-2.200.87-1.260 1.220-2.480 1.240-2.540-.03-.01-2.380-.91-2.400-3.620ZM14.120 5.960c.62-.76 1.050-1.810.930-2.860-.9.040-1.990.6-2.640 1.360-.58.67-1.090 1.740-.950 2.770 1 .08 2.030-.51 2.660-1.270Z" />
+                </svg>
+                <em class="dl-tag"></em>
+              </span>
+              <span class="dl-name"><small>iPhone and iPad</small><b>iOS app</b></span>
+            </a>
+            <a class="dl" data-link="android" data-live="Download APK" target="_blank" rel="noopener">
+              <span class="dl-top">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.860 3.220A11.400 11.400 0 0 0 12 8.100c-1.780 0-3.440.38-4.920 1.040L5.220 5.920a.38.38 0 0 0-.66.38L6.400 9.480C3.500 11.060 1.540 13.960 1.250 17.400h21.500c-.29-3.440-2.250-6.340-5.150-7.920ZM7 14.650a.9.9 0 1 1 0-1.800.9.9 0 0 1 0 1.800Zm10 0a.9.9 0 1 1 0-1.800.9.9 0 0 1 0 1.800Z" />
+                </svg>
+                <em class="dl-tag"></em>
+              </span>
+              <span class="dl-name"><small>Install package</small><b>Android app</b></span>
+            </a>
+          </div>
+          <a class="qr" data-link="web" href="https://web.popper.trade" target="_blank" rel="noopener">
+            <img src="./qr-web.svg" width="60" height="60" alt="QR code for web.popper.trade" />
+            <span>Scan to open Popper on your phone<b>web.popper.trade</b></span>
+          </a>
+        </div>
+        <footer class="footer">
+          <a class="brand" href="#top" aria-label="Back to the top">
+            <svg class="brand-mark"><use href="#popper-mark" /></svg>
+            <span class="brand-word">popper</span>
+          </a>
+          <p class="risk">Trading crypto involves risk, including loss of funds. Nothing on Popper is financial advice.</p>
+          <small>© 2026 Popper. Moon imagery: NASA SVS.</small>
+        </footer>
+      </section>
+    </main>
+
+  </body>
+</html>

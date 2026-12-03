@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 130 620 760" fill="none">
+  <defs>
+    <mask id="pm" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#000"/>
+      <circle cx="500" cy="497" r="270" fill="#fff"/>
+      <rect x="232" y="497" width="145.5" height="292" fill="#fff"/>
+      <circle cx="304.75" cy="789" r="72.75" fill="#fff"/>
+      <circle cx="500" cy="497" r="123" fill="#000"/>
+      <circle cx="702" cy="251" r="124" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="1024" height="1024" fill="#fff" mask="url(#pm)"/>
+  <circle cx="702" cy="251" r="90" fill="#8A2FFF"/>
+</svg>

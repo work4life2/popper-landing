@@ -1,0 +1,36 @@
+[
+ {
+  "name": "v-portal",
+  "tool": "generate_video",
+  "args": {
+   "model": "kling-4",
+   "resolution": "1080p",
+   "ratio": "16:9",
+   "duration": 10,
+   "startFrame": {
+    "url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3-pro-image/images/b8647e3e-1b28-4ff1-b2af-7ccb01b62b88/c6a36b6c-1130-4a89-bbc1-201596f56c74/A_single_perfect_glossy_violet_sphere__color__852DFD__floati.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZTkyOWMwODJiMWY4NGM5MCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NjQwOTk4Nn0.QXFd0k7eVmVBEfob7u06oy1YAdPsVUaNS6eIMJq50o4"
+   },
+   "endFrame": {
+    "url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3-pro-image/images/1d5802a3-ee2c-41d5-bbff-26224c8d0e92/69ccece2-e923-43f8-b734-ace9ddd20091/A_vast_dreamlike_seascape_at_violet_blue_dusk__A_perfectly_c.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMDFiN2I2ZjA2YWQ1NTNlNSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NjM4ODMzNn0.stTB9ehCswhDucDzX7asYH4REArCgaOHjeTvzvCcHzs"
+   },
+   "promptText": "One continuous cinematic shot, no cuts. The glossy violet glass sphere floats in the black void and gently breathes. The camera slowly pushes in toward it, accelerating smoothly until the sphere's liquid-glass surface fills the entire frame; the surface ripples like water as the camera passes through the membrane in a soft shimmer of violet light, and emerges into a vast calm ocean at violet dusk where many glass spheres float silently above the mirror-like water, a giant sphere on the horizon. Elegant, dreamlike, smooth motion."
+  }
+ },
+ {
+  "name": "v-ocean",
+  "tool": "generate_video",
+  "args": {
+   "model": "kling-4",
+   "resolution": "1080p",
+   "ratio": "16:9",
+   "duration": 5,
+   "startFrame": {
+    "url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3-pro-image/images/1d5802a3-ee2c-41d5-bbff-26224c8d0e92/69ccece2-e923-43f8-b734-ace9ddd20091/A_vast_dreamlike_seascape_at_violet_blue_dusk__A_perfectly_c.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMDFiN2I2ZjA2YWQ1NTNlNSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NjM4ODMzNn0.stTB9ehCswhDucDzX7asYH4REArCgaOHjeTvzvCcHzs"
+   },
+   "endFrame": {
+    "url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3-pro-image/images/1d5802a3-ee2c-41d5-bbff-26224c8d0e92/69ccece2-e923-43f8-b734-ace9ddd20091/A_vast_dreamlike_seascape_at_violet_blue_dusk__A_perfectly_c.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMDFiN2I2ZjA2YWQ1NTNlNSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NjM4ODMzNn0.stTB9ehCswhDucDzX7asYH4REArCgaOHjeTvzvCcHzs"
+   },
+   "promptText": "Locked-off static camera. The glass spheres bob very gently above the calm water, slow ripples spread across the mirror surface, soft mist drifts slowly from left to right, subtle shimmering reflections. Calm, seamless ambient loop, almost still."
+  }
+ }
+]

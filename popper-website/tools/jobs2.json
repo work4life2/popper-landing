@@ -1,0 +1,5 @@
+[
+ {"name":"sfx-pop","tool":"generate_sound_effect","args":{"promptText":"A single satisfying soft bubble pop, clean and close-miked, short airy pluck with a tiny glassy sparkle tail, very short, no reverb wash, UI sound","duration":1}},
+ {"name":"sfx-whoosh","tool":"generate_sound_effect","args":{"promptText":"Deep cinematic airy whoosh that swells and resolves into a soft shimmering pop, like being pulled through a bubble into another world, smooth and elegant","duration":3}},
+ {"name":"music-bed","tool":"generate_music","args":{"model":"eleven-music-v2.5","durationSeconds":60,"forceInstrumental":true,"promptText":"Minimal ambient electronic bed for a premium tech brand website. Warm analog synth pads, soft sub bass pulse, delicate glassy plucks like bubbles, slow 80 BPM, dreamy and spacious, gentle evolving texture, no drums drops, seamless loopable feel, instrumental."}}
+]

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
+  <title id="t">Popper symbol</title>
+  <desc id="d">White Popper letterform with a violet popped dot.</desc>
+  <g transform="scale(.46875)">
+    <path fill-rule="evenodd" fill="#ffffff" d="M28,123 A96,96 0 0,1 152.16,31.22 A44,44 0 0,0 208.38,77.22 A96,96 0 0,1 80,208.32 L80,227 A26,26 0 0,1 28,227 Z M80,123 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0Z"/>
+    <circle cx="196" cy="35" r="32" fill="#852DFD"/>
+  </g>
+</svg>
