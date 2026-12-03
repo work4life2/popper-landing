@@ -40,3 +40,9 @@ texts in `data-text-en` / `data-text-zh` because `main.js` splits it into words.
 - The page keeps the risk disclaimer.
 
 Photos in `assets/img` come from `popper-website2`; everything else in `assets`, `fonts` and `vendor` comes from v1.
+
+## Corners
+
+Kept tight on purpose. Tokens at the top of `style.css`: `--r` 6px (buttons, tiles, rooms, strips),
+`--r-s` 3px (chips, badges, bubbles), `--r-phone` 20px (the phone mockups in the app tour).
+Only dots stay round.

@@ -774,7 +774,7 @@ const stage = (() => {
     const cardH = H * (mobile ? 0.3 : 0.37), cardW = (cardH * 9) / 16;
     const hw = lerp(lerp(r0, cardW, k1), W * 0.64, k2);
     const hh = lerp(lerp(r0, cardH, k1), H * 0.64, k2);
-    const corner = lerp(lerp(r0, mobile ? 20 : 26, k1), 0, k2);
+    const corner = lerp(lerp(r0, 6, k1), 0, k2);
 
     // pointer leans the whole scene a little
     par.x = lerp(par.x, finePointer ? cursor.x / innerWidth - 0.5 : 0, 0.05);
@@ -1139,7 +1139,7 @@ const giftHTML = (g, who) => `<i></i>${who ? who + " · " : ""}${t(...g.n)} <sma
         const w = ctx.measureText(label).width + 16;
         ctx.globalAlpha = a;
         ctx.fillStyle = up ? "rgba(46,204,113,0.16)" : "rgba(255,92,92,0.16)";
-        ctx.beginPath(); ctx.roundRect(x + 18, y - 41 * k, w, 22, 11); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x + 18, y - 41 * k, w, 22, 3); ctx.fill();
         ctx.fillStyle = up ? "#4ee38f" : "#ff7a7a";
         ctx.fillText(label, x + 26, y - 30 * k);
         ctx.globalAlpha = 1;
