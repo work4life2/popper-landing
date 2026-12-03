@@ -966,7 +966,7 @@ const stage = (() => {
     cards.forEach((card) => {
       const r = card.getBoundingClientRect();
       if (r.right < -200 || r.left > vw + 200) return;
-      if (drawIn && !card._in && r.left < vw * 0.88 && r.right > 0) { card._in = true; card.classList.add("is-in"); }
+      if (drawIn && !card._in && r.left < vw * 0.88 && r.right > 0 && r.top < innerHeight * 0.9 && r.bottom > 0) { card._in = true; card.classList.add("is-in"); }
       const c = clamp((r.left + r.width / 2 - vw / 2) / vw, -1, 1);
       card.style.transform = `perspective(1400px) rotateY(${c * -16}deg) translateZ(${-Math.abs(c) * 60}px)`;
     });
