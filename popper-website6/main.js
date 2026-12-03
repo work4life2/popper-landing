@@ -939,6 +939,9 @@ const stage = (() => {
   const track = $("#workTrack");
   const cards = $$(".card", track);
   const dist = () => track.scrollWidth - innerWidth;
+  // the sketches draw their key lines the first time a card comes into view (checked in the ticker below)
+  const drawIn = !reduceMotion;
+  if (drawIn) track.classList.add("sk-anim");
   const skew = gsap.quickTo(track, "skewX", { duration: 0.6, ease: "power3" });
   const st = gsap.to(track, {
     x: () => -dist(),
@@ -963,6 +966,7 @@ const stage = (() => {
     cards.forEach((card) => {
       const r = card.getBoundingClientRect();
       if (r.right < -200 || r.left > vw + 200) return;
+      if (drawIn && !card._in && r.left < vw * 0.88 && r.right > 0) { card._in = true; card.classList.add("is-in"); }
       const c = clamp((r.left + r.width / 2 - vw / 2) / vw, -1, 1);
       card.style.transform = `perspective(1400px) rotateY(${c * -16}deg) translateZ(${-Math.abs(c) * 60}px)`;
     });

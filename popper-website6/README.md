@@ -18,7 +18,7 @@ python3 -m http.server 5186   # http://127.0.0.1:5186  (?lang=zh for Chinese)
 | Stage | Runway film scrubbed by scroll | WebGL, driven by scroll (`stage` in `main.js`): 1. the dot goes on air, with a voice waveform and signal ripples; 2. viewers pour in as a particle disk while the counter climbs; 3. the orb opens as a glass portal into the room, then the camera pushes through. With sound on, the waveform follows the music |
 | Manifesto | Wallet + social network | Wallet with a live layer; stats: 4 nets, 4 ways to tip, 1 app |
 | Live (new) | — | **Every token gets a stage**: three live rooms. The middle one has chat, rising gifts, the host's position and Buy. Click it to send a gift |
-| App tour | 6 screens | Same screens, copy mentions who's live and Go live |
+| App tour | 6 screenshots | Six concept sketches instead of screenshots (inline SVG line drawings, no copy): wallet, feed, chart, social, search, profile. Copy mentions who's live and Go live |
 | Marquee | Network names | Go live / watch the trade / Tip onchain / buy the same token |
 | Features | Chart, feed, chat, fees | Feed rows include people who are live; the chat tile became a tips tile |
 | Play | Every dot is a trade | **Every dot is a room**: pop one to see who's live in it |
@@ -46,3 +46,9 @@ Photos in `assets/img` come from `popper-website2`; everything else in `assets`,
 Kept tight on purpose. Tokens at the top of `style.css`: `--r` 6px (buttons, tiles, rooms, strips),
 `--r-s` 3px (chips, badges, bubbles), `--r-phone` 20px (the phone mockups in the app tour).
 Only dots stay round.
+
+## App tour sketches
+
+The phones in the tour hold inline SVGs (`.sketch` in `index.html`), not app screenshots. They share one
+wobble filter and one hatch pattern (`.sketch-defs`); stroke classes are `sk-*` in `style.css`. Paths with
+class `draw` draw themselves when their card scrolls in. `assets/app/*.webp` is no longer referenced.

@@ -303,7 +303,33 @@ img, video, canvas { display: block; max-width: 100%; }
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 90px -30px var(--violet-glow);
   transform-style: preserve-3d;
 }
-.phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+/* the tour shows concept sketches, not screenshots: line drawings on a dot grid, no copy */
+.sketch-defs { position: absolute; }
+.sketch {
+  display: block; width: 100%; height: 100%; border-radius: 14px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.075) 0.8px, transparent 1.3px) 0 0 / 14px 14px, linear-gradient(170deg, #17181f, #0e0f13);
+}
+.sketch * { fill: none; stroke: rgba(244, 242, 238, 0.8); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.sketch .sk-f { stroke: rgba(244, 242, 238, 0.3); }
+.sketch .sk-b { stroke-width: 2.2; }
+.sketch .sk-xb { stroke-width: 3; }
+.sketch .sk-xxb { stroke-width: 5; }
+.sketch .sk-dash { stroke-dasharray: 2 4; }
+.sketch .sk-v { stroke: var(--violet-hi); }
+.sketch .sk-h { fill: url(#skHatch); }
+.sketch .sk-area { fill: url(#skHatch); stroke: none; opacity: 0.45; }
+.sketch .sk-dot { fill: var(--paper); stroke: none; }
+.sketch .sk-l { stroke: var(--live); }
+.sketch .sk-fo { opacity: 0.45; }
+.sketch .sk-live { fill: var(--live); stroke: none; }
+.sketch .sk-livering { stroke: var(--live); stroke-dasharray: 3 4; }
+.sketch .sk-ring { stroke: var(--live); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: sk-ring 2.4s ease-out infinite; }
+.sketch .sk-ring--2 { animation-delay: 1.2s; }
+@keyframes sk-ring { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+/* key lines draw themselves when a card scrolls in (class set in main.js) */
+.sk-anim .sketch .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s var(--ease) 0.2s; }
+.sk-anim .card.is-in .sketch .draw { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .sketch .sk-ring { animation: none; opacity: 0.5; } }
 .phone::after { content: ""; position: absolute; inset: 6px; border-radius: 14px; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0.10), transparent 30%); }
 .card__n { color: var(--violet-hi); margin-top: 22px; }
 .card__title { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.6vw, 26px); letter-spacing: -0.025em; line-height: 1.08; margin-top: 8px; }
