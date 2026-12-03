@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Popper — Crypto, now live</title>
+  <meta name="description" content="Popper is a crypto wallet with a live layer. Watch traders go live on the tokens they hold, follow a feed of real trades, and buy the same token without leaving the stream." />
+  <meta name="theme-color" content="#0C0D10" />
+  <meta property="og:title" content="Popper — Crypto, now live" />
+  <meta property="og:description" content="Live streams, a feed of real trades and a wallet in one app. Watch it, learn why, buy the same token." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!--
+    Download entries. Put a URL in and that entry becomes a link;
+    leave it empty and it reads "Coming soon".
+      web     — the web app
+      ios     — App Store or TestFlight public link
+      android — Google Play listing or a direct .apk URL
+  -->
+  <script>
+    window.POPPER_LINKS = {
+      web: "https://web.popper.trade",
+      ios: "",
+      android: "",
+    };
+  </script>
+
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="preload" href="fonts/clash-display-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <canvas id="blob" class="blob-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__brand" aria-label="Popper home" data-zh-aria="Popper 首页">
+      <img src="assets/logo.svg" alt="" width="30" height="30" />
+      <span class="wordmark">Popper</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#live" data-cursor="Go" data-zh="直播">Live</a>
+      <a href="#tour" data-cursor="Go" data-zh="App">The app</a>
+      <a href="#features" data-cursor="Go" data-zh="功能">Features</a>
+      <a href="#play" data-cursor="Go" data-zh="玩一下">Play</a>
+    </nav>
+    <div class="nav__right">
+      <button class="sound" id="soundToggle" aria-pressed="false" aria-label="Toggle sound" data-zh-aria="开关声音" data-cursor="Sound">
+        <span class="sound__bars"><i></i><i></i><i></i><i></i></span>
+        <span class="sound__label mono" id="soundLabel">Sound off</span>
+      </button>
+      <button class="lang mono" type="button" data-lang-toggle aria-label="Switch language" data-zh-aria="切换语言" data-cursor="Aa">
+        <span data-lang="en">EN</span><i>/</i><span data-lang="zh">中文</span>
+      </button>
+      <a href="https://web.popper.trade" data-dl="web" target="_blank" rel="noopener" class="btn btn--small btn--primary" data-cursor="Open"><span class="btn__dot"></span><span data-zh="打开网页版">Open web app</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__meta mono">
+        <span class="hero__meta-l">
+          <span class="onair"><i></i><span data-zh="直播中">On air</span> <b id="timecode">00:42:17</b></span>
+          <span class="hero__meta-what" data-zh="直播 · 交易动态 · 钱包">Live streams · Trade feed · Wallet</span>
+        </span>
+      </div>
+
+      <!-- the live room: the whole right side -->
+      <a href="#live" class="hero__room" id="heroRoom" data-cursor="Watch" aria-label="See the live rooms" data-zh-aria="看看直播间">
+        <span class="hero__room-clip">
+          <img src="assets/img/live.jpg" alt="" width="768" height="1376" />
+          <span class="hero__room-top">
+            <span class="live-badge"><i></i>LIVE</span>
+            <span class="viewers mono"><b id="pipViewers">12.4K</b> <span data-zh="人在看">watching</span></span>
+          </span>
+          <span class="hero__room-gifts" id="pipTips" aria-hidden="true"></span>
+          <span class="hero__room-bottom">
+            <span class="chat" id="heroChat" aria-hidden="true"></span>
+            <span class="hero__room-who"><b>@mira.wav</b><span data-zh="SOL 今晚怎么走？来聊">Where SOL goes tonight — ask me</span></span>
+            <span class="strip">
+              <i class="tk tk--sol">S</i>
+              <span class="strip__name">SOL<small class="mono">$148.20 <em>+4.1%</em></small></span>
+              <span class="strip__hold mono" data-zh="主播持有 SOL">Host holds SOL</span>
+              <span class="strip__buy" data-zh="买入">Buy</span>
+            </span>
+          </span>
+        </span>
+      </a>
+
+      <h1 class="hero__title" aria-label="Crypto, now live." data-zh-aria="加密世界，正在直播。"
+          data-zh-html='<span class="line"><span class="word">加密世界</span></span><span class="line"><span class="word">正在</span><span class="word serif">直播</span><span class="hero__dot-slot" id="dotSlot" data-cursor="Pop"></span></span>'>
+        <span class="line"><span class="word">Crypto,</span></span>
+        <span class="line"><span class="word">now</span> <span class="word serif">live</span><span class="hero__dot-slot" id="dotSlot" data-cursor="Pop"></span></span>
+      </h1>
+
+      <div class="hero__foot">
+        <div class="hero__left">
+          <p class="hero__lede" data-zh-html='看交易员在自己持有的代币上开播，<em>看懂他们为什么买。</em><br />Popper 是一个带直播的加密钱包——刷一条条真实的交易动态，然后买入同一个币，不用离开直播间。'>Watch traders go live on the tokens they hold, <em>and learn why they bought.</em><br />Popper is a crypto wallet with a live layer — scroll a feed of real trades, then buy the same token without leaving the stream.</p>
+          <div class="hero__ctas">
+            <a href="https://web.popper.trade" data-dl="web" target="_blank" rel="noopener" class="btn btn--primary" data-cursor="Open"><span class="btn__dot"></span><span data-zh="在浏览器里打开 Popper">Try Popper in your browser</span></a>
+            <span class="soon mono" data-zh="iOS · Android 即将上线">iOS · Android coming soon</span>
+          </div>
+          <div class="hero__scroll mono"><span class="hero__scroll-line"></span><span data-zh="向下滚动，走进直播间">Scroll to step inside</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ GOING LIVE (scroll-driven WebGL: on-air orb → audience → the room opens) ============ -->
+    <section class="portal" id="inside">
+      <div class="portal__sticky" id="stage">
+        <canvas class="stage__gl" id="stageGL" aria-hidden="true"></canvas>
+
+        <div class="stage__hud" aria-hidden="true">
+          <span class="stage__badge" id="stageBadge"><span class="live-badge"><i></i>LIVE</span><span class="mono stage__tc" id="stageTc">00:42:17</span></span>
+          <div class="stage__count" id="stageCountBox"><b id="stageCount">1</b><span class="mono" data-zh="人正在看">watching now</span></div>
+        </div>
+
+        <!-- follows the portal's rectangle; the photo itself is drawn in WebGL (the <img> is the no-WebGL fallback) -->
+        <div class="stage__room" id="stageRoom" aria-hidden="true">
+          <img class="stage__fallback" src="assets/img/live.jpg" alt="" loading="lazy" />
+          <div class="stage__ui" id="stageUI">
+            <div class="stage__top">
+              <span class="live-badge"><i></i>LIVE</span>
+              <span class="viewers mono"><b id="stageViewers">12,408</b> <span data-zh="人在看">watching</span></span>
+            </div>
+            <div class="stage__danmaku" id="danmaku"></div>
+            <div class="stage__hearts" id="hearts"></div>
+            <div class="stage__bottom">
+              <p class="stage__who"><b>@mira.wav</b><span data-zh="SOL 今晚怎么走？来聊">Where SOL goes tonight — ask me</span></p>
+              <div class="strip">
+                <i class="tk tk--sol">S</i>
+                <span class="strip__name">SOL<small class="mono">$148.20 <em>+4.1%</em></small></span>
+                <span class="strip__hold mono" data-zh="主播持有 SOL">Host holds SOL</span>
+                <span class="strip__buy" data-zh="买入">Buy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal__captions">
+          <p class="cap" data-cap="0"><span class="mono cap__n">01</span><span data-zh-html='一场直播。'>One stream.</span></p>
+          <p class="cap" data-cap="1"><span class="mono cap__n">02</span><span data-zh-html='谁在<span class="serif">看？</span>'>Who’s <span class="serif">watching?</span></span></p>
+          <p class="cap" data-cap="2"><span class="mono cap__n">03</span><span data-zh-html='走进<br /><span class="serif">直播间。</span>'>Step into<br /><span class="serif">the room.</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto">
+      <p class="mono eyebrow" data-zh="( Popper 是什么 )">( What is Popper )</p>
+      <p class="manifesto__text" id="manifesto"
+         data-text-en="Popper is a *wallet* with a *live layer.* Traders go live on the tokens they hold — the chart, the host’s position and the Buy button sit right beside the stream. Every trade is a post you can follow, learn from and *act on.*"
+         data-text-zh="Popper 是一个*带直播*的*钱包*。交易员在自己持有的代币上开播，图表、主播的持仓和买入按钮就在画面旁边。每一笔交易都是一条动态：可以关注，可以学习，也可以*马上跟上。*"></p>
+      <div class="manifesto__stats">
+        <div><span class="stat__num" data-count="4" data-dec="0">0</span><span class="stat__unit" data-zh="条链">nets</span><p class="mono">BSC · Ethereum · Robinhood · Solana</p></div>
+        <div><span class="stat__num" data-count="4" data-dec="0">0</span><span class="stat__unit" data-zh="种打赏币">ways to tip</span><p class="mono" data-zh="SOL · ETH · BNB · 稳定币">SOL · ETH · BNB · Stablecoins</p></div>
+        <div><span class="stat__num" data-count="1" data-dec="0">0</span><span class="stat__unit" data-zh="个 App">app</span><p class="mono" data-zh="钱包 + 直播 + 交易动态">Wallet + live + trade feed</p></div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE ============ -->
+    <section class="live" id="live">
+      <div class="live__head">
+        <div>
+          <p class="mono eyebrow" data-zh="( 直播 )">( Live )</p>
+          <h2 class="h2" data-zh-html='每个代币，<br />都有自己的<span class="serif">舞台。</span>'>Every token<br />gets a <span class="serif">stage.</span></h2>
+        </div>
+        <p class="live__lede" data-zh="直播间不是另一个 App。它就开在代币页面上——图表、主播的持仓和买入按钮，都在画面旁边。">A stream isn’t a separate app. It opens on the token page itself, with the chart, the host’s position and the Buy button right beside the video.</p>
+      </div>
+
+      <div class="live__grid">
+        <div class="rooms">
+          <figure class="room room--side" data-depth="0.6">
+            <img src="assets/img/dance.jpg" alt="" width="768" height="1376" loading="lazy" />
+            <div class="room__top"><span class="live-badge"><i></i>LIVE</span><span class="viewers mono"><b>1,846</b></span></div>
+            <figcaption class="room__meta"><b>@lunafloat</b><span class="mono"><i class="tk tk--sol">S</i>SOL <em>+4.1%</em></span></figcaption>
+          </figure>
+
+          <figure class="room room--main" id="room" data-cursor="Tip">
+            <img src="assets/img/gamer.jpg" alt="A trader streaming live, lit by her screen" data-zh-aria="正在直播的交易员" width="768" height="1376" loading="lazy" />
+            <div class="room__top">
+              <span class="live-badge"><i></i>LIVE</span>
+              <span class="viewers mono"><b id="roomViewers">3,208</b> <span data-zh="人在看">watching</span></span>
+            </div>
+            <div class="room__gifts" id="gifts" aria-hidden="true"></div>
+            <div class="room__bottom">
+              <div class="chat" id="chat" aria-hidden="true"></div>
+              <div class="strip">
+                <i class="tk tk--btc">B</i>
+                <span class="strip__name">BTC<small class="mono">$61,246 <em>+3.06%</em></small></span>
+                <span class="strip__hold mono" data-zh="主播 · 5x 多">Host · 5x Long</span>
+                <span class="strip__buy" data-zh="买入">Buy</span>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="room room--side" data-depth="1">
+            <img src="assets/img/dj.jpg" alt="" width="768" height="1376" loading="lazy" />
+            <div class="room__top"><span class="live-badge"><i></i>LIVE</span><span class="viewers mono"><b>962</b></span></div>
+            <figcaption class="room__meta"><b>@skyset</b><span class="mono"><i class="tk tk--eth">E</i>ETH <em>+1.8%</em></span></figcaption>
+          </figure>
+        </div>
+
+        <ol class="live__rows">
+          <li>
+            <span class="mono live__n">01</span>
+            <h3 data-zh="在任何代币上开播">Go live on any token</h3>
+            <p data-zh="每个代币页面都能看到谁正在播。看懂了，点一下买入就能跟上，不用离开直播间。">Every token page shows who’s live on it. Get it, then tap Buy to follow it — without leaving the stream.</p>
+          </li>
+          <li>
+            <span class="mono live__n">02</span>
+            <h3 data-zh="链上礼物与打赏">Gifts and tips, on chain</h3>
+            <p data-zh="送一朵玫瑰，或者一枚黄金比特币。用 SOL、ETH、BNB 或稳定币支付，直接打进主播的钱包，网络费由 Popper 代付。">Send a Rose or a Golden Bitcoin. Pay in SOL, ETH, BNB or a stablecoin, straight to the host’s wallet — Popper covers the network fee.</p>
+          </li>
+          <li>
+            <span class="mono live__n">03</span>
+            <h3 data-zh="预约、共享屏幕、弹幕">Schedule, share screen, chat</h3>
+            <p data-zh="提前预约开播让粉丝准时到场，直接共享你的图表，弹幕和点赞从画面上飞过。">Schedule a live so followers show up on time, put your chart on screen, and let comments and likes fly across the video.</p>
+          </li>
+          <li class="live__hint mono"><span class="arw">↖</span> <span data-zh="点一下直播间，送个礼物试试（示例直播）">Tap the room to send a gift. Illustrative streams.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ APP TOUR (horizontal) ============ -->
+    <section class="work" id="tour">
+      <div class="work__sticky">
+        <div class="work__head">
+          <p class="mono eyebrow" data-zh="( App 里面 )">( Inside the app )</p>
+          <h2 class="h2" data-zh-html='跟着<span class="serif">人</span><br />找到它，<br />就在这里买。'>Find it<br />through <span class="serif">people.</span><br />Trade it here.</h2>
+          <p class="work__sub" data-zh="钱包、直播和社交网络，合在一个 App 里。横着滑过去看看。">A wallet, a live room and a social network in one. Scroll sideways through the app.</p>
+        </div>
+        <div class="work__track" id="workTrack">
+          <article class="card" data-cursor="Home">
+            <div class="phone"><img src="assets/app/home.webp" width="720" height="1600" alt="Popper home with wallet balance and Weekly Top Trades" data-zh-aria="Popper 首页：余额与本周 Top 交易" loading="lazy" /></div>
+            <p class="card__n mono">01 — <span data-zh="首页">Home</span></p>
+            <h3 class="card__title" data-zh="登录即有钱包。">Your wallet, ready when you sign in.</h3>
+            <p class="card__desc" data-zh="用邮箱或 Google 登录，Popper 会为你创建钱包。本周 Top 交易告诉你这周谁做对了。">Sign in with email or Google and Popper sets up your wallet. Weekly Top Trades shows what people got right this week.</p>
+          </article>
+          <article class="card card--down" data-cursor="Feed">
+            <div class="phone"><img src="assets/app/feed.webp" width="720" height="1600" alt="Popper feed of buys, sells, opens and closes" data-zh-aria="Popper 动态：买入、卖出、开仓与平仓" loading="lazy" /></div>
+            <p class="card__n mono">02 — <span data-zh="动态">Feed</span></p>
+            <h3 class="card__title" data-zh="由真实交易组成的动态。">A feed made of real trades.</h3>
+            <p class="card__desc" data-zh="你关注的人每一次买入、卖出、开仓、平仓。看全世界，或者只看朋友。">Every buy, sell, open and close from the people you follow. Watch everyone, or just your friends.</p>
+          </article>
+          <article class="card" data-cursor="Chart">
+            <div class="phone"><img src="assets/app/token.webp" width="720" height="1600" alt="Token chart with trader entries marked" data-zh-aria="代币图表：标出交易员的进场点" loading="lazy" /></div>
+            <p class="card__n mono">03 — <span data-zh="图表">Chart</span></p>
+            <h3 class="card__title" data-zh="谁买了、谁在播，图表上都看得到。">See who bought — and who’s live — on the token.</h3>
+            <p class="card__desc" data-zh="头像标出大家在哪里买、在哪里卖；代币页面还会显示谁正在直播。现货之外，还有永续合约。">Trader avatars mark where people bought and sold, and the token page shows who’s live on it. Spot tokens, plus perpetual futures.</p>
+          </article>
+          <article class="card card--down" data-cursor="Social">
+            <div class="phone"><img src="assets/app/social.webp" width="720" height="1600" alt="Popper social tab with groups and chats" data-zh-aria="Popper 社交：群组与聊天" loading="lazy" /></div>
+            <p class="card__n mono">04 — <span data-zh="社交">Social</span></p>
+            <h3 class="card__title" data-zh="聊透它。或者直接开播。">Talk it through. Or go live.</h3>
+            <p class="card__desc" data-zh="群聊、私信和直播，就放在它们讨论的那笔交易旁边。">Groups, chats and live sessions sit right next to the trades they’re about.</p>
+          </article>
+          <article class="card" data-cursor="Search">
+            <div class="phone"><img src="assets/app/search.webp" width="720" height="1600" alt="Popper search across tokens, traders and groups" data-zh-aria="Popper 搜索：代币、交易员与群组" loading="lazy" /></div>
+            <p class="card__n mono">05 — <span data-zh="搜索">Search</span></p>
+            <h3 class="card__title" data-zh="代币、交易员、群组，一次搜到。">Tokens, traders and groups — one search.</h3>
+            <p class="card__desc" data-zh="把在跟踪的东西放进自选。最近搜索一点就到。">Keep a watchlist of what you’re tracking. Recent searches stay one tap away.</p>
+          </article>
+          <article class="card card--down" data-cursor="Profile">
+            <div class="phone"><img src="assets/app/me.webp" width="720" height="1600" alt="Popper profile with account value and Go live" data-zh-aria="Popper 个人主页：账户价值与开播入口" loading="lazy" /></div>
+            <p class="card__n mono">06 — <span data-zh="主页">Profile</span></p>
+            <h3 class="card__title" data-zh="你的主页，就是你的战绩。">Your profile is your track record.</h3>
+            <p class="card__desc" data-zh="交易、粉丝和账户价值都在一个地方，开播入口也在这里。">Trades, followers and account value live in one place — and so does the Go live button.</p>
+          </article>
+          <div class="work__end">
+            <p class="serif" data-zh-html='该你<br />上场。'>You’re<br />on.</p>
+          </div>
+        </div>
+        <div class="work__progress mono"><span id="workIdx">01</span> / 06</div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__inner" id="marquee">
+        <span data-zh="开播">Go live</span><i></i><span class="serif" data-zh="看懂每一笔">watch the trade</span><i></i><span data-zh="链上打赏">Tip onchain</span><i></i><span class="serif" data-zh="买入同一个币">buy the same token</span><i></i>
+      </div>
+    </div>
+
+    <!-- ============ FEATURES (bento) ============ -->
+    <section class="studio" id="features">
+      <div class="studio__head">
+        <p class="mono eyebrow" data-zh="( 功能 )">( Features )</p>
+        <h2 class="h2" data-zh-html='每一笔交易，<br /><span class="serif">都是一条动态。</span>'>Every trade<br /><span class="serif">is a post.</span></h2>
+      </div>
+      <div class="bento">
+        <article class="tile tile--chart" data-cursor="Watch">
+          <canvas class="chart" id="chart"></canvas>
+          <div class="tile__body">
+            <span class="tile__tag mono" data-zh="图表上">On the chart</span>
+            <h3 data-zh="谁买了，图表上直接看到。">See who bought, right on the chart.</h3>
+            <p data-zh="头像标出大家在哪里买、在哪里卖——每一个点都是一个人。">Trader avatars mark where people bought and sold — every dot is a person.</p>
+          </div>
+        </article>
+        <article class="tile tile--feed">
+          <div class="feed" id="feed" aria-hidden="true"></div>
+          <div class="tile__body">
+            <span class="tile__tag mono" data-zh="动态">Feed</span>
+            <h3 data-zh="谁在买、谁在播，一条动态里看完。">Who’s buying and who’s live, in one feed.</h3>
+          </div>
+        </article>
+        <article class="tile tile--live">
+          <div class="tile__body">
+            <span class="tile__tag mono" data-zh="打赏">Tips</span>
+            <h3 data-zh="礼物直接进主播的钱包。">Gifts go straight to the host’s wallet.</h3>
+          </div>
+          <div class="chat chat--tips" id="tips" aria-hidden="true"></div>
+          <span class="golive" aria-hidden="true"><i></i><span data-zh="开播">Go live</span></span>
+        </article>
+        <article class="tile tile--fees">
+          <span class="tile__tag mono" data-zh="先看清">Upfront</span>
+          <div class="receipt mono" aria-hidden="true">
+            <div><span data-zh="网络">Network</span><b>Solana</b></div>
+            <div><span data-zh="费用">Fees</span><b data-zh="提前显示">Shown first</b></div>
+          </div>
+          <h3 class="tile__small-h" data-zh="网络和费用，确认之前就看到。">Network and fees, before you confirm.</h3>
+          <div class="slide" aria-hidden="true"><span class="slide__knob">→</span><span class="slide__label">Slide to confirm</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PLAYGROUND ============ -->
+    <section class="play" id="play">
+      <canvas id="bubbles" class="play__canvas" data-cursor="Pop in"></canvas>
+      <div class="play__ui">
+        <p class="mono eyebrow" data-zh="( 试试看 )">( Go on )</p>
+        <h2 class="h2" data-zh-html='每个点，<br />都是一间<span class="serif">直播间。</span>'>Every dot<br />is a <span class="serif">room.</span></h2>
+        <p class="play__sub" data-zh="戳一个，看看谁在播。（示例直播）">Pop one to see who’s live in it. (Illustrative streams.)</p>
+      </div>
+      <div class="play__count mono"><span id="popCount">000</span> <span data-zh="间已进入">rooms popped</span></div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="get">
+      <video class="cta__video" src="assets/ocean.mp4" muted loop playsinline autoplay preload="none" poster="assets/world.webp"></video>
+      <div class="cta__shade"></div>
+      <canvas id="logoParticles" class="cta__particles" aria-hidden="true"></canvas>
+      <div class="cta__content">
+        <h2 class="cta__title" data-zh-html='别再<span class="serif">一个人</span>交易。'>Don’t trade<br /><span class="serif">alone.</span></h2>
+        <div class="cta__btns">
+          <a href="https://web.popper.trade" data-dl="web" target="_blank" rel="noopener" class="btn btn--primary btn--big" data-cursor="Open"><span class="btn__dot"></span><span data-zh="在浏览器里打开 Popper">Try Popper in your browser</span></a>
+          <a class="store" data-dl="ios" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8C3.96 18.38 2.93 15.57 2.93 12.92c0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z"/></svg>
+            <span><small data-soon="Coming soon on" data-soon-zh="即将上线" data-ready="Download on the" data-ready-zh="下载">Coming soon on</small>App Store</span>
+          </a>
+          <a class="store" data-dl="android" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="M17.1 8.7 13.8 12l3.3 3.3 3.8-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#34a853" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12.3 6.9-3.3 3.3z"/><path fill="#ea4335" d="M3.6 22.2 13.8 12l3.3 3.3-12.3 6.9c-.4.2-.9.2-1.2 0z"/></svg>
+            <span><small data-soon="Coming soon on" data-soon-zh="即将上线" data-ready="Get it on" data-ready-zh="下载">Coming soon on</small>Google Play</span>
+          </a>
+        </div>
+        <a class="qr" href="https://web.popper.trade" data-dl="web" target="_blank" rel="noopener">
+          <svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path stroke="currentColor" d="M0 0.5h7m5 0h1m1 0h1m1 0h1m1 0h7M0 1.5h1m5 0h1m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h3m1 0h4m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m2 0h1m2 0h1M0 8.5h1m1 0h5m5 0h5m1 0h5M0 9.5h6m1 0h2m2 0h1m2 0h1m1 0h1m2 0h1m3 0h1M0 10.5h3m3 0h2m1 0h3m2 0h2m1 0h5m1 0h2M2 11.5h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m4 0h1M0 12.5h1m1 0h5m1 0h2m1 0h1m1 0h8m1 0h3M0 13.5h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1M0 14.5h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h2m1 0h4m1 0h2M0 15.5h1m2 0h1m1 0h1m3 0h1m2 0h1m3 0h1m2 0h2m3 0h1M0 16.5h1m1 0h3m1 0h2m1 0h2m1 0h3m1 0h5m1 0h1M8 17.5h3m4 0h2m3 0h2M0 18.5h7m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h3M0 19.5h1m5 0h1m1 0h4m2 0h1m1 0h1m3 0h2m2 0h1M0 20.5h1m1 0h3m1 0h1m1 0h1m1 0h11m1 0h1M0 21.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h5M0 22.5h1m1 0h3m1 0h1m1 0h2m4 0h2m5 0h2m1 0h1M0 23.5h1m5 0h1m9 0h2m1 0h3m2 0h1M0 24.5h7m1 0h1m3 0h3m4 0h6"/></svg>
+          <span><b data-zh="扫码在手机上打开 Popper">Scan to open Popper on your phone</b><small>web.popper.trade</small></span>
+        </a>
+        <p class="cta__note mono" data-zh="用邮箱或 Google 登录 · Popper 为你创建钱包">Sign in with email or Google · Popper sets up your wallet</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__say"><span data-zh="加密世界，正在直播。">Crypto, now live.</span> <a href="https://web.popper.trade" data-dl="web" target="_blank" rel="noopener" data-cursor="Open"><span data-zh="打开 Popper">Open Popper</span> <span class="arw">→</span></a></p>
+      <div class="footer__cols">
+        <div><p class="mono" data-zh="产品">Product</p><a href="https://web.popper.trade" data-dl="web" target="_blank" rel="noopener" data-zh="网页版">Web app</a><a href="#live" data-zh="直播">Live</a><a href="#tour" data-zh="App">The app</a><a href="#features" data-zh="功能">Features</a></div>
+        <div><p class="mono" data-zh="网络">Networks</p><span>BSC</span><span>Ethereum</span><span>Robinhood</span><span>Solana</span></div>
+      </div>
+    </div>
+    <div class="footer__mark" aria-hidden="true">popper<span class="footer__dot"></span></div>
+    <p class="footer__risk" data-zh="加密资产交易存在风险，可能导致资金损失。Popper 上的任何内容都不构成投资建议。本页出现的 App 界面、直播间和交易均为示例数据。">Trading crypto involves risk, including loss of funds. Nothing on Popper is financial advice. App screens, streams and trades shown on this page use illustrative data.</p>
+    <div class="footer__bottom mono"><span>© 2026 Popper</span><span>web.popper.trade</span><span data-zh="iOS 与 Android App 即将上线">iOS and Android apps coming soon</span></div>
+  </footer>
+
+  <audio id="musicBed" src="assets/music-bed.mp3" preload="none" loop></audio>
+
+  <script src="i18n.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
